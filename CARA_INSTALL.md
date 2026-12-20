@@ -53,9 +53,16 @@ uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 Cek alamat IP dengan `ipconfig`, lalu bagikan `http://<IPv4-laptop>:8000`.
 
-<details>
-<summary>Pengguna macOS / Linux</summary>
+## 6. Cara Menjalankan di Linux / macOS
 
+### Prasyarat
+- **Python 3.11+**
+- **`uv`** *(disarankan)*:
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+### Opsi A — Pakai `uv` *(paling cepat)*
 ```bash
 cd libflow-ai
 cp .env.example .env      # lalu isi SUMOPOD_API_KEY
@@ -63,4 +70,21 @@ uv venv
 uv pip install -e ".[dev]"
 uv run uvicorn app.main:app --reload
 ```
-</details>
+
+### Opsi B — Tanpa `uv` (pakai `pip`)
+```bash
+cd libflow-ai
+cp .env.example .env      # lalu isi SUMOPOD_API_KEY
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+uvicorn app.main:app --reload
+```
+
+Buka **`http://127.0.0.1:8000`** di browser.
+
+### Akses Bersama di Kelas (LAN)
+```bash
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+Cek IP lokal dengan `hostname -I` (Linux), lalu bagikan `http://<IP-laptop>:8000`.
