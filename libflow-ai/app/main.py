@@ -170,3 +170,10 @@ def reset_demo():
         s.db_full_path.unlink()
     seed_db()
     return {"status": "ok", "message": "Database demo berhasil direset ke kondisi awal."}
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    s = get_settings()
+    uvicorn.run("app.main:app", host=s.app_host, port=s.app_port, reload=True)

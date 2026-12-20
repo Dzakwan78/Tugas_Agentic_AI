@@ -18,7 +18,7 @@ cd libflow-ai
 copy .env.example .env      # buka .env lalu isi SUMOPOD_API_KEY
 uv venv
 uv pip install -e ".[dev]"
-uv run uvicorn app.main:app --reload
+uv run python -m app.main
 ```
 
 ### Opsi B — Tanpa `uv` (pakai `pip`)
@@ -28,7 +28,7 @@ copy .env.example .env      # buka .env lalu isi SUMOPOD_API_KEY
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+python -m app.main
 ```
 
 > **Jika muncul error *execution policy* saat `Activate.ps1`:**
@@ -44,6 +44,8 @@ Akses **`http://127.0.0.1:8000`**. Database SQLite & data awal dibuat otomatis s
 SUMOPOD_BASE_URL=https://ai.sumopod.com/v1
 SUMOPOD_API_KEY=<api-key-sumopod-anda>
 DEEPSEEK_MODEL=deepseek-v4.1-flash-1017
+APP_HOST=127.0.0.1
+APP_PORT=8000
 ```
 
 ## 5. Akses Bersama di Kelas (Opsional)
@@ -68,7 +70,7 @@ cd libflow-ai
 cp .env.example .env      # lalu isi SUMOPOD_API_KEY
 uv venv
 uv pip install -e ".[dev]"
-uv run uvicorn app.main:app --reload
+uv run python -m app.main
 ```
 
 ### Opsi B — Tanpa `uv` (pakai `pip`)
@@ -78,7 +80,7 @@ cp .env.example .env      # lalu isi SUMOPOD_API_KEY
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+python -m app.main
 ```
 
 Buka **`http://127.0.0.1:8000`** di browser.

@@ -18,7 +18,7 @@ cd libflow-ai
 copy .env.example .env      # lalu buka .env & isi SUMOPOD_API_KEY
 uv venv
 uv pip install -e ".[dev]"
-uv run uvicorn app.main:app --reload
+uv run python -m app.main
 ```
 
 ### Opsi 2 — Tanpa `uv` (pakai `pip` bawaan Python)
@@ -28,7 +28,7 @@ copy .env.example .env      # lalu buka .env & isi SUMOPOD_API_KEY
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+python -m app.main
 ```
 
 > Jika PowerShell menolak `Activate.ps1` (error *execution policy*), jalankan sekali:
@@ -43,6 +43,8 @@ Buka **`http://127.0.0.1:8000`** di browser. Database SQLite dan data awal otoma
 SUMOPOD_BASE_URL=https://ai.sumopod.com/v1
 SUMOPOD_API_KEY=<isi-api-key-sumopod>
 DEEPSEEK_MODEL=deepseek-v4.1-flash-1017
+APP_HOST=127.0.0.1
+APP_PORT=8000
 ```
 
 ## Fitur di Browser
@@ -70,7 +72,7 @@ cd libflow-ai
 cp .env.example .env      # lalu isi SUMOPOD_API_KEY
 uv venv
 uv pip install -e ".[dev]"
-uv run uvicorn app.main:app --reload
+uv run python -m app.main
 ```
 </details>
 

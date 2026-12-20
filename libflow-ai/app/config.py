@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     sumopod_api_key: str = ""
     deepseek_model: str = "deepseek-v4.1-flash-1017"
 
+    app_host: str = "127.0.0.1"
+    app_port: int = 8000
+
     campus_name: str = "Universitas Harkat Negeri"
     library_name: str = "Perpustakaan Universitas Harkat Negeri"
     kaprodi_title: str = "Ketua Program Studi"
