@@ -1,4 +1,4 @@
-# Rundown Mengajar 2 SKS (100 Menit) — LibFlow AI
+# Rundown Mengajar 3 SKS (100 Menit) — LibFlow AI
 
 **Topik**: Bedah Tech Stack & Implementasi Nyata Agentic AI (Studi Kasus Perpustakaan Universitas Harkat Negeri)
 
